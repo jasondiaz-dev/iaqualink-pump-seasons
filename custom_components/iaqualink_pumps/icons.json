@@ -1,0 +1,22 @@
+{
+  "entity": {
+    "button": {
+      "check": { "default": "mdi:clipboard-check-outline" },
+      "switch_summer": { "default": "mdi:white-balance-sunny" },
+      "switch_winter": { "default": "mdi:snowflake" }
+    },
+    "number": {
+      "summer_freeze": { "default": "mdi:snowflake-thermometer" },
+      "summer_normal": { "default": "mdi:speedometer" },
+      "winter_freeze": { "default": "mdi:snowflake-thermometer" },
+      "winter_normal": { "default": "mdi:speedometer" }
+    },
+    "sensor": {
+      "pump_rpm": { "default": "mdi:pump" },
+      "season": {
+        "default": "mdi:sun-snowflake-variant",
+        "state": { "summer": "mdi:white-balance-sunny", "unfinished": "mdi:alert", "winter": "mdi:snowflake" }
+      }
+    }
+  }
+}

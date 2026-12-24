@@ -1,0 +1,62 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to iAquaLink",
+        "description": "Use the same email and password as the iAquaLink app. Reading your pumps takes up to a minute and changes nothing.",
+        "data": { "email": "Email", "password": "Password" }
+      },
+      "pool": {
+        "title": "Choose a pool",
+        "data": { "pool": "Pool" }
+      },
+      "pumps": {
+        "title": "Choose your pumps",
+        "description": "The filter pump is always included. Both seasons start with the speeds your pumps have now, so nothing changes until you edit them and press a switch button.",
+        "data": { "second_pump": "Second pump", "season": "Current season" }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "iAquaLink no longer accepts the saved password.",
+        "data": { "password": "Password" }
+      }
+    },
+    "error": {
+      "invalid_auth": "iAquaLink did not accept that email or password.",
+      "cannot_connect": "The controller could not be read. Check that it is online in the iAquaLink app, then try again.",
+      "unsupported": "This needs an AquaLink RS system with a variable speed filter pump.",
+      "no_pools": "There is no AquaLink system on this account."
+    },
+    "abort": {
+      "already_configured": "This pool is already set up.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "selector": {
+    "season": { "options": { "winter": "Winter", "summer": "Summer" } }
+  },
+  "entity": {
+    "binary_sensor": {
+      "mismatch": { "name": "Speeds differ from season" }
+    },
+    "button": {
+      "switch_winter": { "name": "Switch to winter" },
+      "switch_summer": { "name": "Switch to summer" },
+      "check": { "name": "Check speeds" }
+    },
+    "number": {
+      "winter_normal": { "name": "Winter {pump} speed" },
+      "winter_freeze": { "name": "Winter {pump} freeze speed" },
+      "summer_normal": { "name": "Summer {pump} speed" },
+      "summer_freeze": { "name": "Summer {pump} freeze speed" }
+    },
+    "sensor": {
+      "season": {
+        "name": "Season",
+        "state": { "winter": "Winter", "summer": "Summer", "unfinished": "Unfinished" }
+      },
+      "pump_rpm": { "name": "{pump} speed" },
+      "pump_watts": { "name": "{pump} power" }
+    }
+  }
+}
