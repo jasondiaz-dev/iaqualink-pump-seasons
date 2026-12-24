@@ -19,6 +19,9 @@ jobs:
       - run: |
           python -m venv .venv
           .venv/bin/pip install -q pytest-homeassistant-custom-component ruff
+          # the test kit does not pin this library to the version its Home Assistant expects
+          constraints=$(.venv/bin/python -c "import homeassistant, os; print(os.path.dirname(homeassistant.__file__))")/package_constraints.txt
+          .venv/bin/pip install -q "$(grep '^habluetooth==' "$constraints")"
           VENV=.venv bash scripts/test.sh
   hassfest:
     runs-on: ubuntu-latest
